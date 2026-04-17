@@ -26,6 +26,18 @@ python test_getbest.py
 
 2. While the findTop() function was successfully identifying the highest value, I realised the program wasn't actually keeping which student earned it. The best variable updated correctly but the best_idx remained at its default value of 0 throughout the loop. I corrected this by ensuring the index is updated in sync with the value, allowing the program to accurately point to the top-performing student.
 
+## Collaborator changes (resolved)
+
+After emailing the lecturers, they pushed a commit to the dev branch called "Catch me if you can" which introduced 3 errors into `test_getbest.py`:
+
+1.Function Name Mismatch: A NameError was introduced by calling `getcols(f)` instead of the defined `getCols(f)`. Since Python is case-sensitive, I had to standardize the naming to ensure the function was recognized correctly.
+
+2. Attribute Typo: I identified an AttributeError caused by a typo in the `io` module reference, where `StringIO` was written as `SttringIO`. I corrected the spelling to allow the test data to be streamed into the program properly.
+
+3. Broken Point Syntax: The script's execution block—`if __name__ == "__main__":`—had been corrupted with extra characters (`:B-`), which created a SyntaxError and prevented the script from running at all. I restored the syntax to regain the script's functionality.
+
+I pulled the changes, identified and fixed all three errors, then committed and pushed the fixes. After that I merged dev into main.
+
 ## Test data files
 
 - `bestdat0.csv` - the original data from the repo
