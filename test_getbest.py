@@ -43,7 +43,7 @@ def test_getCols_only_two_columns():
     # Arrange
     f = io.StringIO("Student Number,Mark\n")
     # Act
-    num_col, mark_col = getCols(f)
+    num_col, mark_col = getcols(f)
     # Assert
     assert num_col == 0, f"Expected num_col=0, got {num_col}"
     assert mark_col == 1, f"Expected mark_col=1, got {mark_col}"
@@ -56,7 +56,7 @@ def test_findTop_returns_correct_best_mark():
     """Normal case: check that it finds the highest mark (which is 90)"""
     # Arrange
     data = "ELEN3020,160001,72,OK\nELEN3020,167381,90,Check\nELEN3020,143211,83,-\n"
-    f = io.StringIO(data)
+    f = io.SttringIO(data)
     # Act
     best_idx, best = findTop(f, 1, 2)
     # Assert
@@ -130,7 +130,7 @@ def test_findTop_with_swapped_columns():
 
 #Run all the tests
 
-if __name__ == "__main__":
+if __name__ == "__main__"::B-
     tests = [
         test_getCols_finds_correct_columns_normal_order,
         test_getCols_finds_correct_columns_swapped,
